@@ -1,15 +1,15 @@
-name: Build & Release (Java 17 + Gradle)
+name: Build & Release (Android APK)
 
 on:
   push:
     branches: [ main ]
     tags:
-      - 'v*' # Релиз создастся при пуше тега вида v1.0.0
+      - 'v*'
   pull_request:
     branches: [ main ]
 
 permissions:
-  contents: write # Обязательно для создания релиза и загрузки файлов
+  contents: write
 
 jobs:
   build:
@@ -24,17 +24,20 @@ jobs:
           java-version: '17'
           distribution: 'temurin'
 
+      - name: Настройка Android SDK
+        uses: android-actions/setup-android@v3
+
       - name: Настройка Gradle и кэша
         uses: gradle/actions/setup-gradle@v4
 
-      - name: Права на gradlew и сборка
+      - name: Права на gradlew и сборка APK
         run: |
           chmod +x ./gradlew
-          ./gradlew build
+          ./gradlew assembleRelease
 
-      - name: Публикация в GitHub Releases
+      - name: Публикация APK в GitHub Releases
         if: startsWith(github.ref, 'refs/tags/v')
         uses: softprops/action-gh-release@v2
         with:
-          files: build/libs/*.jar
+          files: app/build/outputs/apk/release/*.apk
           generate_release_notes: true
