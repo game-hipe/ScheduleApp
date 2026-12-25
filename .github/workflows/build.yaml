@@ -25,7 +25,7 @@ jobs:
           distribution: 'temurin'
 
       - name: Настройка Android SDK
-        uses: android-actions/setup-android@v3
+        uses: android-actions/setup-android@v4
 
       - name: Настройка Gradle и кэша
         uses: gradle/actions/setup-gradle@v4
